@@ -262,3 +262,38 @@ p { color: var(--muted); }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
 }
+
+/* Register page alignment */
+.register-page {
+  width: min(720px, calc(100% - 30px));
+  margin: 42px auto 70px;
+}
+
+.register-page > h1 {
+  width: min(560px, 100%);
+  margin: 0 auto 22px;
+  font-size: 2rem;
+}
+
+.register-page .register-form {
+  margin: 0 auto;
+  gap: 15px;
+}
+
+.register-page .register-form input {
+  margin: 0;
+}
+
+.register-page .register-form .register-btn {
+  margin-top: 8px;
+}
+
+@media (max-width: 680px) {
+  .register-page {
+    margin-top: 28px;
+  }
+
+  .register-page > h1 {
+    font-size: 1.65rem;
+  }
+}

@@ -1,4 +1,3 @@
-
 import { useState } from "react";
 import axios from "axios";
 
@@ -12,16 +11,16 @@ function Register() {
     e.preventDefault();
 
     const studentData = {
-      name: name,
-      email: email,
+      name,
+      email,
       age: Number(age),
-      course: course
+      course
     };
 
     try {
       const token = localStorage.getItem("token");
 
-      const response = await axios.post(
+      await axios.post(
         "https://student-management-system-oyus.onrender.com/students",
         studentData,
         {
@@ -37,7 +36,6 @@ function Register() {
       setEmail("");
       setAge("");
       setCourse("");
-
     } catch (error) {
       if (error.response?.status === 409) {
         alert(error.response.data.detail);
@@ -49,7 +47,7 @@ function Register() {
   };
 
   return (
-    <div>
+    <main className="register-page">
       <h1>Register Student</h1>
 
       <form onSubmit={handleSubmit} className="register-form">
@@ -61,8 +59,6 @@ function Register() {
           required
         />
 
-        <br /><br />
-
         <input
           type="email"
           placeholder="Enter Email"
@@ -70,8 +66,6 @@ function Register() {
           onChange={(e) => setEmail(e.target.value)}
           required
         />
-
-        <br /><br />
 
         <input
           type="number"
@@ -83,8 +77,6 @@ function Register() {
           required
         />
 
-        <br /><br />
-
         <input
           type="text"
           placeholder="Enter Course"
@@ -93,13 +85,11 @@ function Register() {
           required
         />
 
-        <br /><br />
-
         <button type="submit" className="register-btn">
           Register
         </button>
       </form>
-    </div>
+    </main>
   );
 }
 
