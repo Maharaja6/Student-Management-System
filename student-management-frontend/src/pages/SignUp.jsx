@@ -21,7 +21,7 @@ function SignUp() {
     }
 
     try {
-      await axios.post("http://localhost:8000/admin/register", {
+      await axios.post("https://student-management-system-oyus.onrender.com/admin/register", {
         username: username,
         password: password
       });

@@ -19,7 +19,7 @@ function Students() {
       const token = localStorage.getItem("token");
 
       const response = await axios.get(
-        "http://localhost:8000/students",
+        "https://student-management-system-oyus.onrender.com/students",
         {
           headers: {
             Authorization: `Bearer ${token}`
@@ -59,7 +59,7 @@ function Students() {
       const token = localStorage.getItem("token");
 
       await axios.put(
-        `http://localhost:8000/students/${editId}`,
+        `https://student-management-system-oyus.onrender.com/students/${editId}`,
         updatedData,
         {
           headers: {
@@ -101,7 +101,7 @@ function Students() {
       const token = localStorage.getItem("token");
 
       await axios.delete(
-        `http://localhost:8000/students/${studentId}`,
+        `https://student-management-system-oyus.onrender.com/students/${studentId}`,
         {
           headers: {
             Authorization: `Bearer ${token}`

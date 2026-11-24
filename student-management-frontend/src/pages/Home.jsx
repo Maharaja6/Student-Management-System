@@ -9,7 +9,7 @@ function Home() {
     const token = localStorage.getItem("token");
 
     axios.get(
-      "http://localhost:8000/students",
+      "https://student-management-system-oyus.onrender.com/students",
       {
         headers: {
           Authorization: `Bearer ${token}`

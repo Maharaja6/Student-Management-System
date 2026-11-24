@@ -22,7 +22,7 @@ function Register() {
       const token = localStorage.getItem("token");
 
       const response = await axios.post(
-        "http://localhost:8000/students",
+        "https://student-management-system-oyus.onrender.com/students",
         studentData,
         {
           headers: {

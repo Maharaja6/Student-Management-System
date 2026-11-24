@@ -20,7 +20,7 @@ function Login() {
 
     try {
       const response = await axios.post(
-        "http://localhost:8000/admin/login",
+        "https://student-management-system-oyus.onrender.com/admin/login",
         loginData
       );
 
