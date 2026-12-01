@@ -1,6 +1,6 @@
 # Student Management System
 
-A full-stack web application built to manage student records with an authenticated admin interface. Built with React, FastAPI, and TiDB Cloud, and deployed using Vercel and Render.
+A full-stack web application built to manage student records with an authenticated admin interface. Built using React, FastAPI, and TiDB Cloud, with Docker and Docker Compose support for local development and deployment.
 
 ## Live Demo
 
@@ -15,10 +15,12 @@ A full-stack web application built to manage student records with an authenticat
 - CRUD operations for student data
 - REST API integration between frontend and backend
 - Database integration using SQLAlchemy
-- Secure password hashing
+- Secure password hashing using Argon2
 - JWT-based authentication
 - CORS configuration for frontend-backend communication
 - Responsive user interface
+- Docker containerization for frontend and backend
+- Docker Compose for running the full-stack application locally
 
 ## Tech Stack
 
@@ -34,6 +36,8 @@ A full-stack web application built to manage student records with an authenticat
 | MySQL / TiDB Cloud | Database |
 | JWT | Authentication |
 | Argon2 | Password hashing |
+| Docker | Containerization |
+| Docker Compose | Multi-container orchestration |
 | Git & GitHub | Version control |
 | Vercel | Frontend deployment |
 | Render | Backend deployment |
@@ -41,15 +45,33 @@ A full-stack web application built to manage student records with an authenticat
 ## Architecture
 
 ```text
-React Frontend (Vercel)
-        |
-        | HTTP Requests / REST APIs
-        |
-FastAPI Backend (Render)
-        |
-        | SQLAlchemy
-        |
+React Frontend
+      |
+      | HTTP Requests / REST APIs
+      |
+FastAPI Backend
+      |
+      | SQLAlchemy
+      |
 TiDB Cloud (MySQL-compatible Database)
+```
+
+### Docker Architecture
+
+```text
+        Docker Compose
+             |
+      +------+------+
+      |             |
+ Frontend       Backend
+ Container      Container
+ (Port 5173)    (Port 8000)
+      |             |
+      +------|------+
+             |
+        REST API
+             |
+        TiDB Cloud
 ```
 
 ## Project Structure
@@ -64,20 +86,33 @@ Student-Management-System/
 │   ├── schemas.py
 │   ├── auth.py
 │   ├── requirements.txt
-│   └── .env
+│   ├── Dockerfile
+│   └── .dockerignore
 │
 ├── student-management-frontend/
 │   ├── src/
 │   ├── public/
 │   ├── package.json
-│   └── vite.config.js
+│   ├── vite.config.js
+│   ├── Dockerfile
+│   └── .dockerignore
 │
+├── docker-compose.yml
 └── README.md
 ```
 
 ## Installation and Setup
 
-### 1. Clone the Repository
+### Option 1: Run Using Docker Compose (Recommended)
+
+Docker Compose allows you to run the frontend and backend containers together.
+
+#### Prerequisites
+
+- [Docker Desktop](https://www.docker.com/products/docker-desktop/)
+- Git
+
+#### 1. Clone the Repository
 
 ```bash
 git clone https://github.com/Maharaja6/Student-Management-System.git
@@ -85,7 +120,74 @@ git clone https://github.com/Maharaja6/Student-Management-System.git
 cd Student-Management-System
 ```
 
-### 2. Backend Setup
+#### 2. Configure Environment Variables
+
+Configure the required backend environment variables, including your database connection string and secret key, according to your backend configuration.
+
+Example:
+
+```env
+DATABASE_URL=your_database_connection_string
+SECRET_KEY=your_secret_key
+```
+
+Make sure your environment configuration is available to the backend container as required by your Docker Compose setup.
+
+#### 3. Build and Start Containers
+
+```bash
+docker compose up --build -d
+```
+
+This command builds the Docker images and starts the frontend and backend containers in the background.
+
+#### 4. Access the Application
+
+| Component | URL |
+|---|---|
+| Frontend | http://localhost:5173 |
+| Backend API | http://localhost:8000 |
+| API Documentation | http://localhost:8000/docs |
+
+#### 5. Docker Compose Commands
+
+Stop and remove containers:
+
+```bash
+docker compose down
+```
+
+View running containers:
+
+```bash
+docker compose ps
+```
+
+View container logs:
+
+```bash
+docker compose logs -f
+```
+
+Rebuild and restart containers after code changes:
+
+```bash
+docker compose up --build -d
+```
+
+---
+
+### Option 2: Run Without Docker
+
+#### 1. Clone the Repository
+
+```bash
+git clone https://github.com/Maharaja6/Student-Management-System.git
+
+cd Student-Management-System
+```
+
+#### 2. Backend Setup
 
 Navigate to the backend directory:
 
@@ -119,7 +221,7 @@ Install dependencies:
 pip install -r requirements.txt
 ```
 
-Configure environment variables in a `.env` file:
+Configure the environment variables in a `.env` file:
 
 ```env
 DATABASE_URL=your_database_connection_string
@@ -140,9 +242,9 @@ API documentation:
 
 http://127.0.0.1:8000/docs
 
-### 3. Frontend Setup
+#### 3. Frontend Setup
 
-Navigate to the frontend directory:
+Open another terminal and navigate to the frontend directory:
 
 ```bash
 cd student-management-frontend
@@ -185,6 +287,16 @@ FastAPI automatically generates interactive API documentation using Swagger UI.
 Explore the API endpoints:
 
 https://student-management-system-oyus.onrender.com/docs
+
+## Docker
+
+The application supports Docker containerization for both frontend and backend components.
+
+Docker Compose is used to orchestrate both services, allowing the full-stack application to run locally with a single command.
+
+```bash
+docker compose up --build -d
+```
 
 ## Author
 
